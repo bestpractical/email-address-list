@@ -6,6 +6,7 @@ use Time::HiRes;
 my @cases = (
     "a" x 25,
     "a " x 25,
+    'a()' x 25,
 );
 
 {
