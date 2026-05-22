@@ -377,7 +377,9 @@ sub _process_mailbox {
     # deal with spaces out of quoted strings
     s{ ($RE{'quoted-string'}) | \s+ }{ $1? $1 : ' ' }xgoe
         foreach grep defined, $phrase;
-    s{ ($RE{'quoted-string'}) | \s+ }{ $1? $1 : '' }xgoe
+    # Strip whitespace and invisible format characters that
+    # aren't inside a quoted-string.
+    s{ ($RE{'quoted-string'}) | [\p{White_Space}\p{Cf}]+ }{ $1? $1 : '' }xgoe
         foreach $user, $host;
 
     # dequote
