@@ -4,7 +4,7 @@ use 5.010;
 
 package Email::Address::List;
 
-our $VERSION = '0.06';
+our $VERSION = '0.07';
 use Email::Address;
 
 =head1 NAME
