@@ -88,6 +88,14 @@ those are used and actually RFC 6532 extends a few rules
 from 5322 with UTF8-non-ascii. Either use the feature or just
 skip such addresses with skip_not_ascii option.
 
+Whitespace and Unicode format characters (category C<\p{Cf}>:
+ZERO WIDTH SPACE, ZWJ, ZWNJ, BOM, soft hyphen, bidi marks, etc.)
+are stripped from C<local-part> and C<domain>. Such characters
+are typically introduced by copy/paste; left in, they produce
+undeliverable mail. Stripping does not apply inside quoted
+local-parts (their contents are preserved literally), nor to the
+display-name or comments.
+
 =item group start
 
 Some headers with mailboxes may contain groupped addresses. This
@@ -394,11 +402,24 @@ sub _process_mailbox {
 
 =head1 AUTHOR
 
-Ruslan Zakirov E<lt>ruz@bestpractical.comE<gt>
+Best Practical Solutions, LLC E<lt>modules@bestpractical.comE<gt>
 
-=head1 LICENSE
+=head1 BUGS
 
-Under the same terms as Perl itself.
+All bugs should be reported via email to
+
+    L<bug-Email-Address-List@rt.cpan.org|mailto:bug-Email-Address-List@rt.cpan.org>
+
+or via the web at
+
+    L<rt.cpan.org|http://rt.cpan.org/Public/Dist/Display.html?Name=Email-Address-List>.
+
+=head1 LICENSE AND COPYRIGHT
+
+Copyright (C) 2012-2026 Best Practical Solutions, LLC.
+
+This library is free software; you can redistribute it and/or modify
+it under the same terms as Perl itself.
 
 =cut
 
